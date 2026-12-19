@@ -53,3 +53,19 @@ docker compose down
 10. Merge safely.
 11. Publish a container image to GHCR.
 12. Practise rollback using Git and image tags.
+
+## Releasing To The VPS
+
+Push to `main` to run lint, tests and a local image build on the runner.
+After CI passes and publication and deployment are approved, open Actions,
+select **Release Dev Playground**, choose `main` and tick the confirmation.
+Only that manual run can publish the commit and latest tags and deploy the
+commit tag to `/opt/stacks/dev-playground`. It checks the main commit and CI
+again before SSH. A failed release may have published an image without
+updating the VPS.
+
+Keep the existing VPS Compose configuration. The release updates only
+`IMAGE_TAG` in its environment file. Record the previous tag before release.
+Check container health and compare `/api/version` with the approved commit.
+If recovery is authorised, restore the previous tag and recreate only this
+stack. Keep previous images available for rollback.

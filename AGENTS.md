@@ -16,9 +16,10 @@ to loopback. Set `PORT` if the default port is busy.
 
 ## Deployment
 
-Review `.github/workflows/cd.yml` before any push to `main`. That push
-triggers image publication and VPS deployment. Obtain explicit approval
-for both effects first. Keep deployment credentials in GitHub secrets.
+Pushes run checks only. Obtain separate approval to publish and deploy.
+Run **Release Dev Playground** on the tested tip of `main` and confirm.
+Keep VPS credentials in GitHub secrets. Verify health and the deployed
+commit via `/api/version`. Preserve the server Compose file and settings.
 
 ## Source Control
 
